@@ -12,7 +12,7 @@ A clean, lightweight showcase and direct-download hub for ready-to-use applicati
 
 ## Live Demo
 
-- **Project Hub:** `https://your-appshelf-link.vercel.app`
+- **Project Hub:** `https://appshelf-teal.vercel.app/#projects`
 
 ## Tech Stack
 
