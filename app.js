@@ -3,9 +3,9 @@
 /* ===== 1. EDIT THESE ===== */
 const CONFIG = {
   hubName: "AppShelf",
-  ownerName: "Your Name",                          // shown in the footer
-  portfolioUrl: "https://portfolio-black-hat19.vercel.app",
-  contactEmail: "you@example.com",                 // used by the email fallback
+  ownerName: "Mr. Rohan Pradhan",                          // shown in the footer
+  portfolioUrl: "",
+  contactEmail: "swarajpradhan514@gmail.com",                 // used by the email fallback
   feedback: {
     endpoint: "",   // Web3Forms: "https://api.web3forms.com/submit"  |  Formspree: your form URL
     accessKey: ""   // Web3Forms access key (leave empty for Formspree)
@@ -130,7 +130,7 @@ form.addEventListener("submit", async e => {
 });
 
 /* init */
-$("#portfolioLink").href = $("#footPortfolio").href = CONFIG.portfolioUrl;
+/*$("#portfolioLink").href = $("#footPortfolio").href = CONFIG.portfolioUrl;*/
 $("#owner").textContent = CONFIG.ownerName;
 $("#year").textContent = new Date().getFullYear();
 renderFilters(); renderGrid(); fillProjectSelect();
