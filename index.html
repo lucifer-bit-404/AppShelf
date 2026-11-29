@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppShelf: ready-to-use apps and games</title>
+<meta name="description" content="Download ready-to-use apps and games directly, and send feedback.">
+<meta name="theme-color" content="#10141c">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to downloads</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>AppShelf</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#install">Install guide</a>
+      <a href="#feedback">Feedback</a>
+      <a class="ext" id="portfolioLink" href="#" rel="noopener">Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>Download the app. Skip the source code.</h1>
+    <p>Ready-to-use apps and games from one developer. Tap download, install, and tell me what worked and what didn't.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">Browse downloads</a>
+      <a class="btn" href="#feedback">Send feedback</a>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <div class="pills" id="filters" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="shelf" aria-hidden="true"></div>
+  </section>
+
+  <section id="install" class="wrap">
+    <h2>Install on Android</h2>
+    <p class="lead">These apps are shared as direct downloads, not through Google Play. Installing takes about a minute.</p>
+    <ol class="steps">
+      <li>Tap <b>Download APK</b> on the app you want. Your browser may ask to keep the file; choose <b>Keep</b> or <b>Download anyway</b>.</li>
+      <li>Open the file from your notifications or the Downloads folder.</li>
+      <li>If Android asks, allow your browser or file manager to <b>install unknown apps</b>, then go back and tap the file again.</li>
+      <li>If Google Play Protect shows a warning for a non-Play-Store app, tap <b>Install anyway</b>.</li>
+    </ol>
+    <p class="note">Each build is released from its public GitHub page and asks for no extra permissions. Games here work offline and show no ads. Delete the APK after installing to save space.</p>
+  </section>
+
+  <section id="feedback" class="wrap">
+    <h2>Send feedback</h2>
+    <p class="lead">Found a bug, want a feature, or just enjoyed an app? Write it below.</p>
+    <form id="form" novalidate>
+      <label>Your name (optional)
+        <input name="name" autocomplete="name" maxlength="80">
+      </label>
+      <div class="row">
+        <label>About
+          <select name="project" id="projectSel" required></select>
+        </label>
+        <label>Type
+          <select name="type" required>
+            <option>Bug</option><option>Suggestion</option><option>Review</option>
+          </select>
+        </label>
+      </div>
+      <label>Message
+        <textarea name="message" rows="5" maxlength="2000" required placeholder="What happened, or what would you like to see?"></textarea>
+      </label>
+      <div><button class="btn primary" id="send" type="submit">Send feedback</button></div>
+      <p id="st" role="status"></p>
+      <div class="fb" id="fallback" hidden>
+        <p>Sending isn't set up here yet. Copy your message or send it by email instead.</p>
+        <pre id="fbText"></pre>
+        <div class="cta">
+          <button class="btn" id="copyBtn" type="button">Copy message</button>
+          <a class="btn" id="mailBtn" href="#">Open email</a>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; <span id="year"></span> <span id="owner"></span></span>
+    <span>Builds are released directly from GitHub.</span>
+    <a id="footPortfolio" href="#" rel="noopener">Back to portfolio</a>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
