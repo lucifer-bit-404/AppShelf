@@ -22,7 +22,7 @@ const PROJECTS = [
     description: "A clean, offline Tic-Tac-Toe game. Play solo against the app or with a friend on the same phone.",
     features: ["Works offline", "No ads", "Lightweight"],
     downloadLabel: "Download APK",
-    downloadUrl: "https://github.com/lucifer-bit-404/TicTacToe-Android-Java/releases/download/v1.0.0/TicTacToe-v1.0.apk" // replace REPO_NAME and file name
+    downloadUrl: "https://github.com/lucifer-bit-404/TicTacToe-Android-Java/releases/download/v1.0.0/TicTacToe.apk" // replace REPO_NAME and file name
   },
   {
     id: "desktop-utility", name: "Desktop Utility", initials: "DU", color: "#7cc4ff",
