@@ -18,11 +18,12 @@ const PROJECTS = [
   {
     id: "tic-tac-toe", name: "Tic-Tac-Toe", initials: "TT", color: "#f0b84a",
     category: "android", status: "available", featured: true,
-    badge: "Android APK", version: "v1.0.0",
-    description: "A clean, offline Tic-Tac-Toe game. Play solo against the app or with a friend on the same phone.",
-    features: ["Works offline", "No ads", "Lightweight"],
+    badge: "Android APK", version: "v1.1.1",
+    repo: "lucifer-bit-404/TicTacToe-Android-Java",
+    description: "An offline Tic-Tac-Toe game for Android with Human vs Bot (3 difficulty levels), PvP emoji reactions, device high score, and built-in auto-updates.",
+    features: ["Works offline", "Human vs Bot", "In-app updates", "No ads"],
     downloadLabel: "Download APK",
-    downloadUrl: "https://github.com/lucifer-bit-404/TicTacToe-Android-Java/releases/latest/download/TicTacToe.apk" // replace REPO_NAME and file name
+    downloadUrl: "https://github.com/lucifer-bit-404/TicTacToe-Android-Java/releases/latest/download/TicTacToe.apk"
   },
   {
     id: "desktop-utility", name: "Desktop Utility", initials: "DU", color: "#7cc4ff",
@@ -129,8 +130,25 @@ form.addEventListener("submit", async e => {
   }
 });
 
+async function syncLatestReleases() {
+  const withRepos = PROJECTS.filter(p => p.repo && p.status === "available");
+  await Promise.all(withRepos.map(async p => {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${p.repo}/releases/latest`, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.tag_name) {
+        p.version = data.tag_name;
+        renderGrid();
+      }
+    } catch { /* fallback to configured version & all-rounder latest URL */ }
+  }));
+}
+
 /* init */
 /*$("#portfolioLink").href = $("#footPortfolio").href = CONFIG.portfolioUrl;*/
 $("#owner").textContent = CONFIG.ownerName;
 $("#year").textContent = new Date().getFullYear();
-renderFilters(); renderGrid(); fillProjectSelect();
+renderFilters(); renderGrid(); fillProjectSelect(); syncLatestReleases();
