@@ -18,7 +18,7 @@ const PROJECTS = [
   {
     id: "tic-tac-toe", name: "Tic-Tac-Toe", initials: "TT", color: "#f0b84a",
     category: "android", status: "available", featured: true,
-    badge: "Android APK", version: "v1.1.1",
+    badge: "Android APK", version: "v1.1.2",
     repo: "lucifer-bit-404/TicTacToe-Android-Java",
     description: "An offline Tic-Tac-Toe game for Android with Human vs Bot (3 difficulty levels), PvP emoji reactions, device high score, and built-in auto-updates.",
     features: ["Works offline", "Human vs Bot", "In-app updates", "No ads"],
@@ -40,6 +40,11 @@ const PROJECTS = [
 /* ===== 3. APP LOGIC ===== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const trackEvent = (name, params = {}) => {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+};
 const FILTERS = [["all", "All"], ["android", "Android"], ["desktop", "Desktop"], ["soon", "Upcoming"]];
 let active = "all";
 
@@ -51,7 +56,7 @@ function cardHTML(p) {
   const feats = (p.features || []).length ? `<ul class="chips">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
   const action = soon
     ? `<span class="btn off" aria-disabled="true">${esc(p.statusLabel || "Coming soon")}</span>`
-    : `<a class="btn primary" href="${esc(p.downloadUrl)}" rel="noopener">${esc(p.downloadLabel || "Download")}</a>
+    : `<a class="btn primary dl-btn" data-id="${esc(p.id)}" href="${esc(p.downloadUrl)}" rel="noopener">${esc(p.downloadLabel || "Download")}</a>
        <a class="link" href="#install">How to install</a>`;
   return `<article class="card${p.featured ? " feat" : ""}${soon ? " soon" : ""}">
     <div class="cardhead">
@@ -73,9 +78,27 @@ function renderFilters() {
   $("#filters").innerHTML = FILTERS.map(([id, label]) => `<button class="pill" type="button" data-f="${id}">${label}</button>`).join("");
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest(".pill");
-    if (b) { active = b.dataset.f; renderGrid(); }
+    if (b) {
+      active = b.dataset.f;
+      renderGrid();
+      trackEvent("filter_projects", { category: active });
+    }
   });
 }
+
+$("#grid").addEventListener("click", e => {
+  const link = e.target.closest(".dl-btn");
+  if (!link) return;
+  const project = PROJECTS.find(p => p.id === link.dataset.id);
+  if (project) {
+    trackEvent("apk_download", {
+      project_id: project.id,
+      project_name: project.name,
+      app_version: project.version || "",
+      category: project.category
+    });
+  }
+});
 
 function fillProjectSelect() {
   const names = [...PROJECTS.filter(p => p.status === "available").map(p => p.name), "General Hub", "Feature Request"];
@@ -121,6 +144,7 @@ form.addEventListener("submit", async e => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success === false) throw new Error(data.message || "Request failed");
     form.reset(); $("#fallback").hidden = true;
+    trackEvent("feedback_submit", { project: d.project, feedback_type: d.type });
     setStatus("Thanks! Your feedback was sent.", "ok");
   } catch (err) {
     setStatus("Couldn't send your feedback. Use the options below instead.", "er");
