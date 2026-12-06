@@ -17,8 +17,9 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:rgba(16,20,28,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;font:700 1.3rem var(--serif);text-decoration:none}
-.mark{width:22px;height:22px;border-radius:6px;border:1px solid var(--ln);
-  background:linear-gradient(var(--ac),var(--ac)) bottom/100% 5px no-repeat,var(--sf)}
+.mark{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);
+  background:linear-gradient(var(--ac),var(--ac)) bottom/100% 5px no-repeat,var(--sf);
+  display:grid;place-items:center;font:700 .82rem var(--serif);color:var(--ac)}
 nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
 nav a{padding:6px 12px;border-radius:999px;color:var(--mu);text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
 nav a:hover{color:var(--tx);background:var(--sf)}
