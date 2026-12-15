@@ -13,7 +13,8 @@ const CONFIG = {
 };
 
 /* ===== 2. ADD NEW PROJECTS HERE =====
-   category: "android" | "desktop" | "web"     status: "available" | "soon" */
+   category: "android" | "desktop" | "web"     status: "available" | "soon"
+   Use playUrl for browser-based games that should open in a new tab. */
 const PROJECTS = [
   {
     id: "tic-tac-toe", name: "Tic-Tac-Toe", initials: "TT", color: "#f0b84a",
@@ -26,9 +27,12 @@ const PROJECTS = [
     downloadUrl: "https://github.com/lucifer-bit-404/TicTacToe-Android-Java/releases/latest/download/TicTacToe.apk"
   },
   {
-    id: "desktop-utility", name: "Desktop Utility", initials: "DU", color: "#7cc4ff",
-    category: "desktop", status: "soon", statusLabel: "In active development",
-    badge: "Desktop", description: "A small desktop tool is being built. It will appear here as a ready-to-run download."
+    id: "head-runner-game", name: "Head Runner", initials: "HR", color: "#7cc4ff",
+    category: "desktop", status: "available",
+    badge: "Browser Game",
+    description: "A fast-paced runner game you can play right in your browser. No download or installation needed.",
+    features: ["Play in your browser", "No download required"],
+    playUrl: "https://lucifer-bit-404.github.io/head-runner-game/"
   },
   {
     id: "web-tool", name: "Web Tool", initials: "WT", color: "#8ee0b0",
@@ -56,7 +60,9 @@ function cardHTML(p) {
   const feats = (p.features || []).length ? `<ul class="chips">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
   const action = soon
     ? `<span class="btn off" aria-disabled="true">${esc(p.statusLabel || "Coming soon")}</span>`
-    : `<a class="btn primary dl-btn" data-id="${esc(p.id)}" href="${esc(p.downloadUrl)}" rel="noopener">${esc(p.downloadLabel || "Download")}</a>
+    : p.playUrl
+      ? `<a class="btn primary play-btn" data-id="${esc(p.id)}" href="${esc(p.playUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.playLabel || "Play now")}</a>`
+      : `<a class="btn primary dl-btn" data-id="${esc(p.id)}" href="${esc(p.downloadUrl)}" rel="noopener">${esc(p.downloadLabel || "Download")}</a>
        <a class="link" href="#install">How to install</a>`;
   return `<article class="card${p.featured ? " feat" : ""}${soon ? " soon" : ""}">
     <div class="cardhead">
@@ -95,6 +101,19 @@ $("#grid").addEventListener("click", e => {
       project_id: project.id,
       project_name: project.name,
       app_version: project.version || "",
+      category: project.category
+    });
+  }
+});
+
+$("#grid").addEventListener("click", e => {
+  const link = e.target.closest(".play-btn");
+  if (!link) return;
+  const project = PROJECTS.find(p => p.id === link.dataset.id);
+  if (project) {
+    trackEvent("game_launch", {
+      project_id: project.id,
+      project_name: project.name,
       category: project.category
     });
   }
